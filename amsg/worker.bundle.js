@@ -15249,10 +15249,19 @@ var planFromSARModuleSnapshot = (snapshot) => {
   const hasAfterglow = character2?.phase === "afterglow" || user?.phase === "afterglow";
   return { character: character2, user, hasActiveEffect, hasAfterglow, requiresEnvelope: hasActiveEffect };
 };
+var isParenthesizedFace = (text2) => {
+  const body = text2.replace(/[Ａ-Ｚａ-ｚ]/g, (letter) => String.fromCharCode(letter.charCodeAt(0) - 65248));
+  if (/^[QTOqto][Aw_ω.][QTOqto]$/u.test(body)) return true;
+  if (/[a-z]{2}|\p{Script=Han}/iu.test(body.replace(/[乂艸口皿益]/gu, ""))) return false;
+  return (body.match(/[•●◕◉⊙◍°º｡・･╥ಥ눈≧≦><＞＜￣＾^˘˙ᵕ´｀；;¬ಠ꒦꒪TQOo]/gu)?.length ?? 0) >= 2;
+};
 var isPlainSARChatActionOnlyChunk = (text2) => {
   const clean = text2.trim();
-  if (!clean) return false;
-  return /^(?:(?:（[^（）]*）|\([^()]*\)|\*[^*\n]+\*)\s*)+[。！？!?…～~—-]*$/s.test(clean);
+  if (!/^(?:(?:（[^（）]*）|\([^()]*\)|\*[^*\n]+\*)\s*)+[。！？!?…～~—-]*$/s.test(clean)) return false;
+  for (const match of clean.matchAll(/[（(]([^()（）\n]{2,48})[)）]/gu)) {
+    if (isParenthesizedFace(match[1].trim())) return false;
+  }
+  return true;
 };
 var isSARChatActionOnlyChunk = (text2) => {
   const bilingualParts = text2.split(/%%BILINGUAL%%/i).map((part) => part.trim()).filter(Boolean);
@@ -15679,7 +15688,7 @@ function buildScheduledPush(message, build, extraMeta, bannerBody) {
 }
 
 // utils/amsgBundleVersion.ts
-var AMSG_BUNDLE_VERSION = "2026-12-20";
+var AMSG_BUNDLE_VERSION = "2026-12-27";
 
 // worker/amsg/src/reproduction.ts
 async function writeDiagnosticStage(writeState, runId, event, fields = {}) {
