@@ -198,7 +198,8 @@ function getLocalDateKey(date = /* @__PURE__ */ new Date()) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  const yearText = year >= 0 ? String(year).padStart(4, "0") : String(year);
+  return `${yearText}-${month}-${day}`;
 }
 function parseLocalDateKey(key) {
   const match = DATE_KEY_RE.exec(key);
@@ -206,7 +207,8 @@ function parseLocalDateKey(key) {
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  const parsed = new Date(year, month - 1, day, 0, 0, 0, 0);
+  if (year === 0) return null;
+  const parsed = /* @__PURE__ */ new Date(key + "T00:00:00");
   if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) return null;
   return parsed;
 }
@@ -217,15 +219,9 @@ function addLocalDays(key, amount) {
   return getLocalDateKey(parsed);
 }
 function getCalendarDayDifference(fromKey, toKey) {
-  const fromMatch = DATE_KEY_RE.exec(fromKey);
-  const toMatch = DATE_KEY_RE.exec(toKey);
-  if (!fromMatch || !toMatch || !parseLocalDateKey(fromKey) || !parseLocalDateKey(toKey)) return null;
-  const utcDay = (match) => Date.UTC(
-    Number(match[1]),
-    Number(match[2]) - 1,
-    Number(match[3])
-  );
-  return Math.round((utcDay(toMatch) - utcDay(fromMatch)) / 864e5);
+  if (!parseLocalDateKey(fromKey) || !parseLocalDateKey(toKey)) return null;
+  const utcDay = (key) => Date.parse(key + "T00:00:00Z");
+  return Math.round((utcDay(toKey) - utcDay(fromKey)) / 864e5);
 }
 
 // utils/medSchedule.ts
