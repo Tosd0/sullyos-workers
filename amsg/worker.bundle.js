@@ -16703,7 +16703,7 @@ function buildScheduledPush(message, build, extraMeta, bannerBody) {
 }
 
 // utils/amsgBundleVersion.ts
-var AMSG_BUNDLE_VERSION = "2026-12-28.1";
+var AMSG_BUNDLE_VERSION = "2026-12-29";
 
 // worker/amsg/src/reproduction.ts
 async function writeDiagnosticStage(writeState, runId, event, fields = {}) {
@@ -18648,6 +18648,188 @@ var cn_2026_default = {
   ]
 };
 
+// presets/holidays/cn-2027.json
+var cn_2027_default = {
+  $schema: "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/schema.json",
+  $id: "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/2027.json",
+  year: 2027,
+  papers: [
+    "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm"
+  ],
+  days: [
+    {
+      name: "\u5143\u65E6",
+      date: "2027-01-01",
+      isOffDay: true
+    },
+    {
+      name: "\u5143\u65E6",
+      date: "2027-01-02",
+      isOffDay: true
+    },
+    {
+      name: "\u5143\u65E6",
+      date: "2027-01-03",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-01-31",
+      isOffDay: false
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-05",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-06",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-07",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-08",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-09",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-10",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-11",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-12",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-13",
+      isOffDay: true
+    },
+    {
+      name: "\u6625\u8282",
+      date: "2027-02-14",
+      isOffDay: false
+    },
+    {
+      name: "\u6E05\u660E\u8282",
+      date: "2027-04-03",
+      isOffDay: true
+    },
+    {
+      name: "\u6E05\u660E\u8282",
+      date: "2027-04-04",
+      isOffDay: true
+    },
+    {
+      name: "\u6E05\u660E\u8282",
+      date: "2027-04-05",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-01",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-02",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-03",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-04",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-05",
+      isOffDay: true
+    },
+    {
+      name: "\u52B3\u52A8\u8282",
+      date: "2027-05-08",
+      isOffDay: false
+    },
+    {
+      name: "\u7AEF\u5348\u8282",
+      date: "2027-06-09",
+      isOffDay: true
+    },
+    {
+      name: "\u4E2D\u79CB\u8282",
+      date: "2027-09-15",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-09-26",
+      isOffDay: false
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-01",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-02",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-03",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-04",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-05",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-06",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-07",
+      isOffDay: true
+    },
+    {
+      name: "\u56FD\u5E86\u8282",
+      date: "2027-10-09",
+      isOffDay: false
+    }
+  ]
+};
+
 // utils/malaysiaHolidayRegions.ts
 var MALAYSIA_HOLIDAY_REGIONS = [
   { sourceCode: "JHR", code: "MY-01", name: "\u67D4\u4F5B", english: "Johor" },
@@ -18685,6 +18867,11 @@ var retryAfter = /* @__PURE__ */ new Map();
 var DAY = 864e5;
 var cleanName = (name) => typeof name === "string" ? name.replace(/[\r\n\x00-\x1f]/g, " ").slice(0, 80).trim() : "";
 var validDate = (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
+var chinaSchedules = new Map([cn_2026_default, cn_2027_default].map((schedule) => [schedule.year, schedule]));
+function bundledCalendar(country, year, now) {
+  const schedule = country === "CN" && chinaSchedules.get(year);
+  return schedule ? parseHolidayCalendar(country, year, schedule, now) : null;
+}
 function parseHolidayCalendar(country, year, raw, now) {
   if (country === "MY") {
     if (raw?.meta?.year !== year || !Array.isArray(raw.data) || !raw.data.length) return null;
@@ -18734,7 +18921,8 @@ ${prompt.slice(bioEnd + 2)}`;
 }
 async function loadHolidayCalendar(country, year, cache, now = Date.now()) {
   if (!HOLIDAY_COUNTRIES.some((c) => c.countryCode === country) || !Number.isInteger(year) || year < 2e3 || year > 2200) return null;
-  if (country === "CN" && year === 2026) return parseHolidayCalendar(country, year, cn_2026_default, now);
+  const bundled = bundledCalendar(country, year, now);
+  if (bundled) return bundled;
   const key = `${HOLIDAY_CACHE_PREFIX}${country}_${year}`;
   let saved = memory.get(key);
   if (!saved && cache) {
